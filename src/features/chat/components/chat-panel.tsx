@@ -2,54 +2,50 @@
 
 import { useState } from "react";
 
+import { ChatInput } from "@/features/chat/components/chat-input";
+import { ChatMessage } from "@/features/chat/components/chat-message";
 import { useChat } from "@/features/chat/hooks/use-chat";
-import { ErrorAlert } from "@/shared/ui/api-state";
+import { EmptyState, ErrorAlert } from "@/shared/ui/api-state";
 
 export function ChatPanel() {
   const { messages, submitMessage, isSending, error } = useChat();
   const [inputValue, setInputValue] = useState("");
 
-  return (
-    <section className="rounded-lg border bg-white p-4">
-      <h2 className="text-lg font-semibold">Chat com Agente</h2>
-      <p className="mt-1 text-sm text-slate-600">Endpoint: POST /api/v1/agents/interactions</p>
+  const handleSubmit = () => {
+    submitMessage(inputValue);
+    setInputValue("");
+  };
 
-      <div className="mt-4 max-h-[420px] space-y-2 overflow-y-auto rounded-md border bg-slate-50 p-3">
+  return (
+    <section className="flex min-h-[calc(100vh-11rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card">
+      <header className="border-b border-border px-4 py-3 sm:px-5">
+        <h2 className="text-base font-semibold text-card-foreground sm:text-lg">Chat com Agente</h2>
+        <p className="mt-1 text-xs text-muted-foreground">Endpoint: POST /api/v1/agents/interactions</p>
+      </header>
+
+      <div className="flex-1 space-y-3 overflow-y-auto bg-secondary/45 px-3 py-4 sm:px-5">
+        {messages.length === 0 ? <EmptyState message="Sem mensagens para exibir." /> : null}
+
         {messages.map((message) => (
-          <div
-            key={message.id}
-            className={`max-w-[85%] rounded px-3 py-2 text-sm ${
-              message.role === "user" ? "ml-auto bg-slate-900 text-white" : "bg-white"
-            }`}
-          >
-            {message.content}
-          </div>
+          <ChatMessage key={message.id} message={message} />
         ))}
+
         {isSending ? (
-          <div className="max-w-[85%] rounded bg-white px-3 py-2 text-sm text-slate-600">Assistente esta digitando...</div>
+          <article className="flex justify-start">
+            <div className="rounded-2xl rounded-bl-md border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+              Assistente esta digitando...
+            </div>
+          </article>
         ) : null}
       </div>
 
-      {error ? <div className="mt-3"><ErrorAlert error={error} /></div> : null}
+      {error ? (
+        <div className="border-t border-border px-3 py-3 sm:px-4">
+          <ErrorAlert error={error} />
+        </div>
+      ) : null}
 
-      <form
-        className="mt-3 flex gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          submitMessage(inputValue);
-          setInputValue("");
-        }}
-      >
-        <input
-          value={inputValue}
-          onChange={(event) => setInputValue(event.target.value)}
-          className="flex-1 rounded border px-3 py-2 text-sm"
-          placeholder="Digite sua mensagem"
-        />
-        <button type="submit" className="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white">
-          Enviar
-        </button>
-      </form>
+      <ChatInput value={inputValue} isSending={isSending} onChange={setInputValue} onSubmit={handleSubmit} />
     </section>
   );
 }

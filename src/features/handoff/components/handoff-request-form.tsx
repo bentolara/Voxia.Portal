@@ -17,12 +17,12 @@ export function HandoffRequestForm() {
   });
 
   return (
-    <section className="rounded-lg border bg-white p-4">
-      <h2 className="text-lg font-semibold">Solicitar Handoff</h2>
-      <p className="mt-1 text-sm text-slate-600">Endpoint: POST /api/v1/handoff/request</p>
+    <section className="rounded-2xl border border-border bg-card p-5">
+      <h2 className="text-lg font-semibold text-card-foreground">Solicitar Handoff</h2>
+      <p className="mt-1 text-xs text-muted-foreground">Endpoint: POST /api/v1/handoff/request</p>
 
       <form
-        className="mt-4 space-y-3"
+        className="mt-4 space-y-3.5"
         onSubmit={(event) => {
           event.preventDefault();
           handoffMutation.mutate({ conversationId, contactPhone, reason });
@@ -34,7 +34,7 @@ export function HandoffRequestForm() {
         <button
           type="submit"
           disabled={handoffMutation.isPending}
-          className="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+          className="h-10 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
         >
           {handoffMutation.isPending ? "Enviando..." : "Solicitar"}
         </button>
@@ -47,9 +47,9 @@ export function HandoffRequestForm() {
       ) : null}
 
       {handoffMutation.isSuccess ? (
-        <div className="mt-3 rounded-md border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">
+        <div className="mt-3 rounded-xl border border-emerald-300/80 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
           <p>{handoffMutation.data.userMessage}</p>
-          <p className="mt-1 text-xs">
+          <p className="mt-1 text-xs text-emerald-800">
             AssignmentId: {handoffMutation.data.assignmentId} · AgentsNotified: {handoffMutation.data.agentsNotified}
           </p>
         </div>
@@ -65,8 +65,12 @@ function Field({
 }: Readonly<{ label: string; value: string; setValue: (value: string) => void }>) {
   return (
     <div>
-      <label className="block text-sm font-medium">{label}</label>
-      <input value={value} onChange={(event) => setValue(event.target.value)} className="mt-1 w-full rounded border px-3 py-2 text-sm" />
+      <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</label>
+      <input
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        className="mt-1.5 h-10 w-full rounded-xl border border-border bg-input-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+      />
     </div>
   );
 }

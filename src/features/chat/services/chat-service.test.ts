@@ -11,7 +11,7 @@ describe("sendAgentInteraction", () => {
 
   it("should return api response data", async () => {
     server.use(
-      http.post("https://localhost:5000/api/v1/agents/interactions", async () =>
+      http.post("http://localhost:5000/api/v1/agents/interactions", async () =>
         HttpResponse.json({
           success: true,
           data: {

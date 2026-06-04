@@ -36,20 +36,20 @@ export function TemplateForm() {
 
   if (!canEdit) {
     return (
-      <section className="rounded-lg border bg-white p-4">
-        <h2 className="text-lg font-semibold">Templates WhatsApp</h2>
-        <p className="mt-3 text-sm text-slate-600">Seu perfil nao possui permissao para criar templates.</p>
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-lg font-semibold text-card-foreground">Templates WhatsApp</h2>
+        <p className="mt-3 text-sm text-muted-foreground">Seu perfil nao possui permissao para criar templates.</p>
       </section>
     );
   }
 
   return (
-    <section className="rounded-lg border bg-white p-4">
-      <h2 className="text-lg font-semibold">Criar Template WhatsApp</h2>
-      <p className="mt-1 text-sm text-slate-600">Endpoint: POST /api/v1/whatsapp/templates</p>
+    <section className="rounded-2xl border border-border bg-card p-5">
+      <h2 className="text-lg font-semibold text-card-foreground">Criar Template WhatsApp</h2>
+      <p className="mt-1 text-xs text-muted-foreground">Endpoint: POST /api/v1/whatsapp/templates</p>
 
       <form
-        className="mt-4 space-y-3"
+        className="mt-4 space-y-3.5"
         onSubmit={(event) => {
           event.preventDefault();
           mutation.mutate({ name, body, status });
@@ -57,15 +57,19 @@ export function TemplateForm() {
       >
         <Field label="Nome" value={name} setValue={setName} />
         <div>
-          <label className="block text-sm font-medium">Body</label>
-          <textarea value={body} onChange={(event) => setBody(event.target.value)} className="mt-1 min-h-[110px] w-full rounded border px-3 py-2 text-sm" />
+          <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">Body</label>
+          <textarea
+            value={body}
+            onChange={(event) => setBody(event.target.value)}
+            className="mt-1.5 min-h-[120px] w-full rounded-xl border border-border bg-input-background px-3 py-2.5 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+          />
         </div>
         <div>
-          <label className="block text-sm font-medium">Status</label>
+          <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">Status</label>
           <select
             value={status}
             onChange={(event) => setStatus(event.target.value as "Pending" | "Approved" | "Rejected")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1.5 h-10 w-full rounded-xl border border-border bg-input-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
           >
             <option value="Pending">Pending</option>
             <option value="Approved">Approved</option>
@@ -75,7 +79,7 @@ export function TemplateForm() {
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+          className="h-10 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
         >
           {mutation.isPending ? "Enviando..." : "Criar template"}
         </button>
@@ -84,7 +88,7 @@ export function TemplateForm() {
       {localError ? <div className="mt-3"><ErrorAlert error={localError} /></div> : null}
 
       {mutation.isSuccess ? (
-        <div className="mt-3 rounded border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">
+        <div className="mt-3 rounded-xl border border-emerald-300/80 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
           Template {mutation.data.name} criado com status {mutation.data.status}.
         </div>
       ) : null}
@@ -99,8 +103,12 @@ function Field({
 }: Readonly<{ label: string; value: string; setValue: (value: string) => void }>) {
   return (
     <div>
-      <label className="block text-sm font-medium">{label}</label>
-      <input value={value} onChange={(event) => setValue(event.target.value)} className="mt-1 w-full rounded border px-3 py-2 text-sm" />
+      <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</label>
+      <input
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        className="mt-1.5 h-10 w-full rounded-xl border border-border bg-input-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+      />
     </div>
   );
 }

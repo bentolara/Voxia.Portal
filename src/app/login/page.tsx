@@ -30,34 +30,53 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md items-center p-4">
-      <form onSubmit={handleSubmit} className="w-full rounded-lg border bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold">Acesso ao Voxia Portal</h1>
-        <p className="mt-2 text-sm text-slate-600">Login evolutivo para habilitar RBAC no frontend.</p>
+    <main className="relative min-h-screen overflow-hidden bg-background px-4 py-8">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(3,2,19,0.08),_transparent_45%)]" aria-hidden="true" />
 
-        <label className="mt-4 block text-sm font-medium">Nome</label>
-        <input
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          className="mt-1 w-full rounded border px-3 py-2"
-          placeholder="Nome do operador"
-        />
+      <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-5xl items-center justify-center">
+        <div className="grid w-full overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_80px_rgba(3,2,19,0.12)] lg:grid-cols-[1.05fr_0.95fr]">
+          <section className="hidden border-r border-border bg-secondary/45 p-9 lg:block">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Voxia Portal</p>
+            <h1 className="mt-4 max-w-sm text-3xl font-semibold leading-tight text-card-foreground">Operacao omnichannel com identidade visual unificada.</h1>
+            <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">
+              Acesse o ambiente para acompanhar conversas, handoffs e templates com o novo padrao visual do produto.
+            </p>
+          </section>
 
-        <label className="mt-4 block text-sm font-medium">Perfil</label>
-        <select
-          value={role}
-          onChange={(event) => setRole(event.target.value as UserRole)}
-          className="mt-1 w-full rounded border px-3 py-2"
-        >
-          <option value="admin">admin</option>
-          <option value="operador">operador</option>
-          <option value="viewer">viewer</option>
-        </select>
+          <section className="p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="mx-auto w-full max-w-md">
+              <h2 className="text-2xl font-semibold text-card-foreground">Acesso ao Voxia Portal</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Login evolutivo para habilitar RBAC no frontend.</p>
 
-        <button type="submit" className="mt-5 w-full rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white">
-          Entrar
-        </button>
-      </form>
+              <label className="mt-6 block text-xs font-medium uppercase tracking-wide text-muted-foreground">Nome</label>
+              <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                className="mt-1.5 h-11 w-full rounded-xl border border-border bg-input-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+                placeholder="Nome do operador"
+              />
+
+              <label className="mt-4 block text-xs font-medium uppercase tracking-wide text-muted-foreground">Perfil</label>
+              <select
+                value={role}
+                onChange={(event) => setRole(event.target.value as UserRole)}
+                className="mt-1.5 h-11 w-full rounded-xl border border-border bg-input-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+              >
+                <option value="admin">admin</option>
+                <option value="operador">operador</option>
+                <option value="viewer">viewer</option>
+              </select>
+
+              <button
+                type="submit"
+                className="mt-6 h-11 w-full rounded-xl bg-primary px-3 text-sm font-medium text-primary-foreground"
+              >
+                Entrar
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
     </main>
   );
 }
